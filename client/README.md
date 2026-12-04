@@ -1,5 +1,7 @@
 # React + TypeScript + Vite
 
+to run the client side : 'npm run dev -- --host 0.0.0.0'
+
 This template provides a setup to get React working in Vite with HMR and some ESLint rules.
 
 Two official plugins are available:
