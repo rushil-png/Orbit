@@ -140,8 +140,17 @@ export function ChatRoom({
           type="text"
           value={message}
           onChange={(event) => onMessageChange(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              if (message.trim() && chatConnected && canSendMessage) {
+                event.currentTarget.form?.requestSubmit();
+              }
+            }
+          }}
           maxLength={2000}
           aria-label="Write a message"
+          title="Press Enter to send"
           disabled={!canSendMessage}
           placeholder={
             canSendMessage
