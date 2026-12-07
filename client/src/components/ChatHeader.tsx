@@ -89,7 +89,7 @@ export function ChatHeader({
           </button>
         )}
 
-        <button className="logout-button" onClick={onLogout}>Log out</button>
+        <button className="logout-button" type="button" onClick={onLogout}>Log out</button>
       </div>
 
       {usernameError && (
