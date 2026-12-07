@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { MESSAGE_TIME_FORMATTER } from "../constants";
 import type { Message, PrivateChat } from "../types";
@@ -33,8 +33,16 @@ export function ChatRoom({
   onLeavePrivateChat,
 }: ChatRoomProps) {
   const messageListRef = useRef<HTMLDivElement>(null);
+  const [reactedMessages, setReactedMessages] = useState<Record<number, boolean>>({});
   // Messages are shared across rooms, so filter before rendering the active conversation.
   const roomMessages = messages.filter((item) => item.roomId === selectedRoomId);
+
+  function toggleReaction(messageId: number) {
+    setReactedMessages((previous) => ({
+      ...previous,
+      [messageId]: !previous[messageId],
+    }));
+  }
 
   useEffect(() => {
     messageListRef.current?.scrollTo({
@@ -113,6 +121,15 @@ export function ChatRoom({
                 >
                   {item.text}
                 </div>
+                <button
+                  type="button"
+                  className={`message-reaction ${reactedMessages[item.id] ? "reacted" : ""}`}
+                  aria-label="React with heart"
+                  aria-pressed={Boolean(reactedMessages[item.id])}
+                  onClick={() => toggleReaction(item.id)}
+                >
+                  ❤️{reactedMessages[item.id] ? " 1" : ""}
+                </button>
                 <time className="message-timestamp" dateTime={item.timestamp}>
                   {MESSAGE_TIME_FORMATTER.format(new Date(item.timestamp))}
                 </time>

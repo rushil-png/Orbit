@@ -862,6 +862,21 @@ input:focus-visible {
   opacity: 0.5;
 }
 
+.message-reaction {
+  margin-top: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.message-reaction.reacted {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
 /* User identity and profile editing */
 .user-identity {
   display: flex;
