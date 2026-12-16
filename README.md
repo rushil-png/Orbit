@@ -34,3 +34,5 @@ Empty states — helpful prompts when there are no private chats, requests, or m
 Connection/reconnect feedback — make it clear when chat is reconnecting or offline.
 
 Message actions — hover/tap controls for copying a message or reacting with an emoji.
+
+Update Repisitory description - short description required
