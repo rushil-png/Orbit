@@ -8,11 +8,15 @@ type ChatSidebarProps = {
   incomingRequests: IncomingChatRequest[];
   requestStatuses: Record<string, string>;
   activePrivateChatUsernames: Set<string>;
+  unreadCounts: Record<string, number>;
   onOpenConversation: (roomId: string, title: string) => void;
   onLeavePrivateChat: (roomId: string) => void;
   onRequestChat: (targetId: string) => void;
   onRespondToChatRequest: (requestId: string, accept: boolean) => void;
 };
+
+// Cap very large counts so the badge stays compact.
+const formatUnread = (count: number) => (count > 99 ? "99+" : String(count));
 
 export function ChatSidebar({
   chatConnected,
@@ -22,6 +26,7 @@ export function ChatSidebar({
   incomingRequests,
   requestStatuses,
   activePrivateChatUsernames,
+  unreadCounts,
   onOpenConversation,
   onLeavePrivateChat,
   onRequestChat,
@@ -37,6 +42,11 @@ export function ChatSidebar({
       >
         <span className="conversation-avatar">G</span>
         <span><strong>General chat</strong><small>Chat with everyone</small></span>
+        {(unreadCounts["general"] ?? 0) > 0 && (
+          <span className="unread-badge" aria-label={`${unreadCounts["general"]} unread messages`}>
+            {formatUnread(unreadCounts["general"])}
+          </span>
+        )}
       </button>
 
       {privateChats.length > 0 && (
@@ -61,6 +71,11 @@ export function ChatSidebar({
                           : "They disconnected"}
                   </small>
                 </span>
+                {(unreadCounts[chat.roomId] ?? 0) > 0 && (
+                  <span className="unread-badge" aria-label={`${unreadCounts[chat.roomId]} unread messages`}>
+                    {formatUnread(unreadCounts[chat.roomId])}
+                  </span>
+                )}
               </button>
               <button
                 className="leave-chat-button"

@@ -16,6 +16,8 @@ export function useChatSocket(showChat: boolean, username: string) {
   const [selectedRoomId, setSelectedRoomId] = useState("general");
   const [chatTitle, setChatTitle] = useState("General chat");
   const [chatConnected, setChatConnected] = useState(false);
+  // Unread message counts per room id, shown as badges in the sidebar.
+  const [unreadCounts, setUnreadCounts] = useState<Record<string, number>>({});
 
   const socketRef = useRef<Socket | null>(null);
   const selectedRoomIdRef = useRef("general");
@@ -158,6 +160,14 @@ export function useChatSocket(showChat: boolean, username: string) {
         typeof data.timestamp === "string" && Number.isFinite(Date.parse(data.timestamp))
           ? data.timestamp
           : new Date().toISOString();
+
+      // Count the message as unread when it arrives in a room the user isn't viewing.
+      if (receivedRoomId !== selectedRoomIdRef.current) {
+        setUnreadCounts((previous) => ({
+          ...previous,
+          [receivedRoomId]: (previous[receivedRoomId] ?? 0) + 1,
+        }));
+      }
 
       setMessages((previous) => [
         ...previous,
@@ -320,11 +330,22 @@ export function useChatSocket(showChat: boolean, username: string) {
     }
   }
 
+  // Remove a room's unread badge, e.g. when the user opens or leaves that conversation.
+  function clearUnread(roomId: string) {
+    setUnreadCounts((previous) => {
+      if (!(roomId in previous)) return previous;
+      const next = { ...previous };
+      delete next[roomId];
+      return next;
+    });
+  }
+
   function openConversation(roomId: string, title: string) {
     stopTyping();
     selectedRoomIdRef.current = roomId;
     setSelectedRoomId(roomId);
     setChatTitle(title);
+    clearUnread(roomId);
   }
 
   function leavePrivateChat(roomId: string) {
@@ -333,6 +354,7 @@ export function useChatSocket(showChat: boolean, username: string) {
     const removeChat = () => {
       setPrivateChats((previous) => previous.filter((chat) => chat.roomId !== roomId));
       setMessages((previous) => previous.filter((item) => item.roomId !== roomId));
+      clearUnread(roomId);
       if (selectedRoomIdRef.current === roomId) {
         selectedRoomIdRef.current = "general";
         setSelectedRoomId("general");
@@ -361,6 +383,7 @@ export function useChatSocket(showChat: boolean, username: string) {
     setIncomingRequests([]);
     setPrivateChats([]);
     setRequestStatuses({});
+    setUnreadCounts({});
     setSelectedRoomId("general");
     selectedRoomIdRef.current = "general";
     setChatTitle("General chat");
@@ -375,6 +398,7 @@ export function useChatSocket(showChat: boolean, username: string) {
     incomingRequests,
     privateChats,
     requestStatuses,
+    unreadCounts,
     selectedRoomId,
     chatTitle,
     chatConnected,

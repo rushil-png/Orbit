@@ -67,6 +67,7 @@ export function ChatScreen({
           incomingRequests={chat.incomingRequests}
           requestStatuses={chat.requestStatuses}
           activePrivateChatUsernames={chat.activePrivateChatUsernames}
+          unreadCounts={chat.unreadCounts}
           onOpenConversation={chat.openConversation}
           onLeavePrivateChat={chat.leavePrivateChat}
           onRequestChat={chat.requestChat}
