@@ -1,5 +1,6 @@
 import type { FormEvent } from "react";
 import { USERNAME_RULES } from "../constants";
+import { ThemeToggle } from "./ThemeToggle";
 
 type ChatHeaderProps = {
   username: string;
@@ -43,7 +44,7 @@ export function ChatHeader({
       </div>
 
       <div className="chat-user">
-        <span className="user-avatar">
+        <span className="user-avatar">s
           {(username || email).charAt(0).toUpperCase() || "U"}
         </span>
 
@@ -89,6 +90,7 @@ export function ChatHeader({
           </button>
         )}
 
+        <ThemeToggle />
         <button className="logout-button" type="button" onClick={onLogout}>Log out</button>
       </div>
 
