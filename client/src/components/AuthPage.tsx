@@ -1,5 +1,6 @@
 import type { FormEvent } from "react";
 import { USERNAME_RULES } from "../constants";
+import { ThemeToggle } from "./ThemeToggle";
 
 type AuthPageProps = {
   isLogin: boolean;
@@ -47,7 +48,13 @@ export function AuthPage({
   // One form adapts its fields and actions to login, registration, guest, and reset modes.
   return (
     <main className="auth-page">
+
+    <div className ="auth-theme-toggle">
+      <ThemeToggle />
+    </div>
+
       <section className="auth-card">
+
         <div className="auth-brand">
           <div className="brand-icon">O</div>
           <span>Orbit</span>
@@ -197,7 +204,10 @@ export function AuthPage({
         )}
 
         <p className="auth-footer">Orbit · A place to connect and chat.</p>
+
       </section>
+
     </main>
+    
   );
 }
