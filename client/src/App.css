@@ -1,6 +1,10 @@
 :root {
   color-scheme: light;
 
+  /* 2 lines needed to fix when user with dark mode preference visits the site they get a flash of white background before the dark theme is applied. */
+  background: var(--page-bg);
+  color: var(--text);  
+
   /* Core palette */
   --navy-950: #071426;
   --navy-900: #0b1b33;
@@ -1071,6 +1075,13 @@ input:focus-visible {
   font-weight: 700;
   line-height: 1.4;
   text-align: center;
+}
+
+.auth-theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
 }
 
 @media (prefers-reduced-motion: reduce) {
