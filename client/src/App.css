@@ -16,15 +16,15 @@
   --white: #ffffff;
 
   /* Theme tokens: light mode */
-  --page-bg: #f3f6fa;
-  --surface: #ffffff;
-  --surface-raised: #ffffff;
-  --surface-soft: #edf2f8;
-  --surface-hover: #e5edf7;
+  --page-bg: #d2e6f6;
+  --surface: #5a7daa;
+  --surface-raised: #bed6f4;
+  --surface-soft: #b6d4fc;
+  --surface-hover: #052348;
   --text: #142238;
   --text-muted: #65758b;
   --text-subtle: #8492a5;
-  --border: #dce4ee;
+  --border: #b6cae2;
   --border-strong: #c7d3e2;
   --input-bg: #ffffff;
   --bubble-in: #edf2f8;
@@ -39,7 +39,7 @@
   --panel-shadow: 0 8px 28px rgb(13 35 62 / 5%);
   --brand-gradient: linear-gradient(135deg, #0b1b33 0%, #174b83 52%, #3b8bd4 100%);
   --brand-gradient-hover: linear-gradient(135deg, #10294a 0%, #1e63a8 52%, #65a9ed 100%);
-  --soft-blue-gradient: linear-gradient(135deg, #e8f1fb 0%, #f6f9fd 100%);
+  --soft-blue-gradient: linear-gradient(135deg, #e8f1fb 0%, #66a2f1 100%);
   --focus-ring: 0 0 0 3px var(--accent-ring);
   --success: #21845b;
   --success-soft: #e9f6ef;
