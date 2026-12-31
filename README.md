@@ -23,7 +23,7 @@ conversation from your list.
 
 # TO DO:
 
-Unread message badges — show unread counts on chats in the sidebar.
+Polish light/dark mode — covering the gradients, contrast checks and checking every screen in both themes.
 
 Search in conversation — find a message without scrolling through the whole chat.
 
